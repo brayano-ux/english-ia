@@ -1,29 +1,28 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { TopBar } from "@/components/TopBar";
 import { SCENARIOS } from "@/lib/scenarios";
 
-export const metadata = { title: "Mises en situation - Afrikenglish" };
+export const metadata = { title: "Mises en situation · Afrikenglish" };
 
 export default function RoleplaysPage() {
   return (
     <>
-      <TopBar title="🎭 Mises en situation" back="/" />
-      <main className="page">
-        <section className="hero">
-          <p>Choisis une situation. Ama joue un personnage et te corrige pendant la conversation.</p>
-        </section>
-        <div className="scenario-list">
+      <TopBar title="Mises en situation" />
+      <main className="screen plain">
+        <p className="intro">Vis une vraie situation en anglais. Ama joue le personnage et te corrige en chemin.</p>
+        <div className="list">
           {SCENARIOS.map((s) => (
-            <Link key={s.id} href={`/roleplays/${s.id}`} className="card">
-              <div className="icon gold" aria-hidden>
+            <Link key={s.id} href={`/roleplays/${s.id}`} className="row">
+              <span className="glyph" aria-hidden>
                 {s.emoji}
+              </span>
+              <div className="body">
+                <strong>{s.titre}</strong>
+                <small>{s.description}</small>
               </div>
-              <div>
-                <h3>{s.titre}</h3>
-                <p>{s.description}</p>
-              </div>
-              <span className="chev" aria-hidden>
-                ›
+              <span className="go">
+                <Icon name="chevron" size={20} />
               </span>
             </Link>
           ))}

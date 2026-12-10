@@ -6,12 +6,28 @@ On pratique avec **Ama**, une tutrice IA originaire d'Accra qui a grandi entre l
 
 ## Fonctionnalités
 
-- **Discuter avec Ama** : conversation libre à l'écrit. Chaque faute est corrigée et expliquée en français.
-- **Appeler Ama** : on parle à voix haute. La reconnaissance vocale et la lecture des réponses passent par le navigateur.
-- **Mises en situation** : 8 scénarios, dont négocier au marché de Balogun à Lagos, prendre un taxi à Accra, un entretien d'embauche dans une ONG, un appel avec un client ghanéen, un poste-frontière, une pharmacie à Nairobi, l'oral d'anglais du BAC et un pitch de start-up à Kigali.
-- **3 niveaux** : débutant (traduction française de chaque réplique), intermédiaire et avancé.
-- **Suggestions de réponse** à toucher pour les réutiliser, et un bouton pour écouter chaque phrase.
-- **Installable** sur Android et iPhone. Les écrans restent en cache pour fonctionner hors connexion.
+**Parler**
+- **Discuter** : conversation libre à l'écrit avec Ama. Chaque faute est corrigée et expliquée en français.
+- **Appel** : on parle à voix haute et Ama répond à l'oral, grâce au navigateur.
+- **Personnages** : 6 personnages fictifs à travers l'Afrique (producteur à Lagos, entrepreneuse à Nairobi, coach à Kumasi, cheffe à Accra, grand-mère conteuse à Arusha, étudiante à Johannesburg).
+- **Débats** : 6 sujets. Ama défend le point de vue opposé et donne un bilan de l'argumentation.
+- **Mises en situation** : 8 scénarios (marché de Lagos, taxi à Accra, entretien dans une ONG, oral du BAC...).
+
+**S'entraîner**
+- **Mots** : du vocabulaire utile, avec un exemple et une phrase à écrire.
+- **Phrases** : traduire des phrases du quotidien du français vers l'anglais.
+- **Dialogues** : lire un court dialogue, puis répondre à des questions de compréhension.
+- **Photo** : prendre ou choisir une photo, puis la décrire en anglais.
+
+**Progresser**
+- Premier lancement guidé : prénom, niveau, objectif quotidien.
+- Objectif du jour, série de jours d'affilée, graphique de la semaine.
+- « Mes erreurs à revoir » : les fautes corrigées sont gardées pour réviser.
+- Les conversations sont conservées, même après avoir fermé l'application.
+- Tout est enregistré sur le téléphone, sans compte ni base de données.
+
+**Application**
+- Installable sur Android et iPhone (PWA), thème clair et sombre.
 
 ## Technique
 
@@ -58,6 +74,9 @@ Le micro ne fonctionne qu'en HTTPS ou sur `localhost`. La reconnaissance vocale 
 app/
   page.tsx               Accueil (niveau + modes)
   chat/ call/            Modes discussion et appel
+  personnages/ debats/   Personnages et débats
+  mots/ phrases/ dialogues/ photo/   Exercices
+  progres/ profil/       Progression et réglages
   roleplays/             Liste et pages des mises en situation
   api/tutor/route.ts     API : valide la requête et appelle le tuteur
 components/
@@ -65,6 +84,8 @@ components/
 lib/
   tutor.ts               Consignes d'Ama et appel à Claude (côté serveur)
   scenarios.ts           Mises en situation
+  content.ts             Personnages et débats
+  store.ts               Profil et progression (stockés sur l'appareil)
   speech.ts              Reconnaissance et synthèse vocales
 public/
   manifest.webmanifest   Manifeste PWA
@@ -73,8 +94,6 @@ public/
 
 ## Prochaines étapes
 
-- Comptes utilisateurs, suivi de progression et historique
-- Modes vocabulaire et phrases, débats
 - Évaluation de la prononciation
 - Paiement par mobile money (Orange Money, MTN MoMo, Wave) pour une offre Premium
 - Limitation du nombre de requêtes par utilisateur

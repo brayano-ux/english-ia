@@ -1,7 +1,7 @@
 // Afrikenglish service worker: makes the app installable and keeps the screens
 // available on a weak connection. Conversations with the tutor always need the network.
-const CACHE = "afrikenglish-v1";
-const PRECACHE = ["/", "/chat", "/call", "/roleplays", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
+const CACHE = "afrikenglish-v2";
+const PRECACHE = ["/", "/progres", "/profil", "/chat", "/call", "/roleplays", "/personnages", "/debats", "/mots", "/phrases", "/dialogues", "/photo", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));

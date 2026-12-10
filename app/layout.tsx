@@ -3,7 +3,7 @@ import "./globals.css";
 import { ServiceWorker } from "@/components/ServiceWorker";
 
 export const metadata: Metadata = {
-  title: "Afrikenglish - Parle anglais avec confiance",
+  title: "Afrikenglish",
   description:
     "Apprends l'anglais en conversation avec Ama, ta tutrice IA, dans des situations de la vie en Afrique : marché, taxi, entretien d'embauche, oral du BAC...",
   manifest: "/manifest.webmanifest",
@@ -16,7 +16,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#d9622b",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf9f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#121110" },
+  ],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -26,10 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr">
       <body>
-        <div className="app">
-          <div className="wax-band" aria-hidden />
-          {children}
-        </div>
+        <div className="app">{children}</div>
         <ServiceWorker />
       </body>
     </html>

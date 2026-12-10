@@ -1,5 +1,15 @@
 export type Level = "debutant" | "intermediaire" | "avance";
-export type Mode = "chat" | "call" | "roleplay";
+
+export type Mode =
+  | "chat"
+  | "call"
+  | "roleplay"
+  | "character"
+  | "debate"
+  | "word"
+  | "sentence"
+  | "dialogue"
+  | "photo";
 
 export const LEVELS: { id: Level; label: string; detail: string }[] = [
   { id: "debutant", label: "Débutant", detail: "Je connais quelques mots" },
@@ -22,5 +32,5 @@ export type TutorReply = {
 };
 
 export type ChatMessage =
-  | { role: "user"; content: string }
+  | { role: "user"; content: string; image?: boolean }
   | { role: "assistant"; content: string; meta?: TutorReply };

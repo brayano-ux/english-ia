@@ -1,16 +1,14 @@
 import { Conversation } from "@/components/Conversation";
-import { TopBar } from "@/components/TopBar";
 
-export const metadata = { title: "Discuter avec Ama - Afrikenglish" };
+export const metadata = { title: "Ama · Afrikenglish" };
 
-export default function ChatPage() {
+export default function Page() {
   return (
-    <>
-      <TopBar title="💬 Discuter avec Ama" back="/" />
-      <Conversation
-        mode="chat"
-        opening="Hello! I'm Ama, your English tutor. How are you today? Tell me a little about yourself: where are you from?"
-      />
-    </>
+    <Conversation
+      mode="chat"
+      title="Ama"
+      avatar={{ initials: "A", variant: 0 }}
+      opening={"Hello! I'm Ama, your English tutor. How are you today? Tell me a little about yourself: where are you from?"}
+    />
   );
 }
