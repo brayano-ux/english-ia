@@ -18,7 +18,7 @@ On pratique avec **Ama**, une tutrice IA originaire d'Accra qui a grandi entre l
 - [Next.js 15](https://nextjs.org) (App Router), React 19 et TypeScript.
 - L'API Claude via le SDK officiel `@anthropic-ai/sdk` :
   - une sortie structurée (réponse, corrections, astuce, suggestions), validée avec Zod ;
-  - un modèle de repli côté serveur si la demande est refusée.
+  - le modèle Claude Haiku 5.5, rapide et peu coûteux (modifiable avec la variable `AFRIKENGLISH_MODEL`).
 - La Web Speech API pour la voix, sans coût supplémentaire.
 - Du CSS simple, conçu d'abord pour le mobile, en thème clair et sombre.
 
